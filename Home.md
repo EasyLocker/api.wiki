@@ -1,8 +1,8 @@
 # Sezione introduttiva
 
-- Giuseppe Alessio Sciumè, giuseppe.sciume@studenti.unitn.it, @Sciumegpp00
-- Alessandro Zanola, alessandro.zanola@studenti.unitn.it, @alezanola
-- Giulia Paternolli, giulia.paternolli@studenti.unitn.it, @giuliapaternolli
+- Giuseppe Alessio Sciumè, 209171, @Sciumegpp00
+- Alessandro Zanola, 210547, @alezanola
+- Giulia Paternolli, 213459, @giuliapaternolli
 
 ### Project idea
 
@@ -12,13 +12,24 @@ Attraverso questo applicativo sarà possibile prenotare un armadietto di una dat
 
 ### Links
 
-- [Api on GitHub](https://github.com/EasyLocker/api)
-- [Apiary](https://easylocker.docs.apiary.io)
+- GitHub
+    - Web
+        - [https://github.com/EasyLocker/web](https://github.com/EasyLocker/web)
+    - Api
+        - [https://github.com/EasyLocker/api](https://github.com/EasyLocker/api)
+- Apiary:
+    - [https://easylocker.docs.apiary.io](https://easylocker.docs.apiary.io/)
 - Heroku
+    - Production: web - api
+        - Web: [https://easylocker.herokuapp.com](https://easylocker-staging.herokuapp.com/)
+        - Api: [https://easylocker-api.herokuapp.com](https://easylocker-api.herokuapp.com)
+    - Staging
+        - Web: [https://easylocker-staging.herokuapp.com](https://easylocker-staging.herokuapp.com/)
+        - Api: [https://easylocker-staging-api.herokuapp.com](https://easylocker-staging-api.herokuapp.com)
 
 # Sezione generale
 
-### Organizzazione Repository + links
+### Organizzazione Repository
 
 Ci sono due repositories della piattaforma:
 
@@ -29,9 +40,11 @@ Ci sono due repositories della piattaforma:
 
 L’api contiene nella root i files di configurazione:
 
+- `.github` → files di configurazione delle GitHub Actions
 - `package.json` → contenente i pacchetti usati dall’applicazione
 - `docker-compose.yml` → configurazione di docker per l’uso di MongoDB in locale
 - `README.md` → spiega come inizializzare il repository, in particolare come deve essere creato il file con le variabili di sistema `.env`
+- `index.js` → inizializza la connessione al database ed espone il server http
 
 Inoltre, ha la seguente struttura delle cartelle:
 
@@ -39,6 +52,7 @@ Inoltre, ha la seguente struttura delle cartelle:
 - `src` → cartella contenente tutti i file sorgenti dell’applicazione
     - `config` → files di configurazione dell’applicazione
     - `db_models` → modelli delle collections del database (usando la libreria Mongoose)
+    - `middlewares` → middleware usati con Express
     - `routes` → endpoint rest dell’applicazione
     - `utils` → utilities utili per lo sviluppo (string validators)
 
@@ -46,6 +60,7 @@ Inoltre, ha la seguente struttura delle cartelle:
 
 Il Web contiene nella root i files di configurazione:
 
+- `.github` → files di configurazione delle GitHub Actions
 - `package.json` → contenente i pacchetti usati dall’applicazione
 - configurazione di eslint per controllare la code quality
 - configurazione di typescript
@@ -57,8 +72,10 @@ Inoltre, ha la seguente struttura delle cartelle:
 - `src` → file sorgenti dell’applicazione
     - `assets` → files statici come immagini, grafiche e fogli di stili
     - `components` → componenti di Vue utilizzati nell’applicazioni
+    - `models` → interfacce TypeScript utili per la tipizzazione degli oggetti utilizzati nei componenti
     - `plugins` → files di configurazioni di plugin e librerie esterne
     - `router` → files di configurazione delle routes dell’applicazione
+    - `stores` → files di inizializzazione dello store con Pinia dell’applicazione
     - `views` → contiene tutte le *views* dell’applicazione, cioè tutti i componenti di Vue che rappresentano le pagine della piattaforma
 
 ### Strategia di Branching
@@ -86,7 +103,7 @@ In seguito alle implementazioni delle funzioni previste per lo sprint in corso, 
 - Ogni parte di codice è testata da almeno uno degli altri membri
 - Il codice deve avere almeno l’80% di coverage degli unit tests
 
-# Sezione sprint#1
+# Sezione Sprint #1
 
 ### Goal
 
@@ -118,8 +135,6 @@ Durante la revisione del product backlog, gli elementi con criticità sono stati
 
 ### Sprint retrospective
 
-(Commentare conclusioni del meeting, cosa ha funzionato, cosa no, adozione di pratiche “agile”, dinamiche di gruppo, spunti per il prossimo sprint, etc.)
-
 Durante lo sprint ci siamo trovati spesso a lavorare in pair programming per aiutarci a vicenda: non tutti avevamo le stesse conoscenze e, grazie a questo modo di lavorare, siamo riusciti insieme a portare a termine i tasks.
 
 Data la scelta di portare avanti in parallelo sia l’interfaccia che le api, è capitato di dover implementare l’interfaccia senza ancora un server backend completo, in quanto i tempi di stesura dei due componenti erano diversi. Per ovviare a questa discrepanza abbiamo quindi deciso di costruire un’interfaccia mock del server da usare durante lo sviluppo della web app.
@@ -129,3 +144,48 @@ I daily meeting fatti durante i giorni di lavoro sono stati un aspetto fondament
 Un obiettivo per il prossimo sprint è sicuramente l’utilizzo del tempo in modo più distribuito: nelle due settimane appena concluse, il lavoro si è svolto concentrato solo in alcuni giorni. In questo modo sarà possibile alleggerire gli aggiornamenti discussi nei daily meeting.
 
 Infine, la cooperazione che è nata all’interno del team è stata di grande importanza viste le lacune di conoscenze tra i membri.
+
+# Sezione Sprint #2
+
+### Goal
+
+Il goal di questo sprint era quello di avere una web app funzionante con tutte le sue principali funzionalità, quali autenticazione e registrazione di un utente, creazione, modifica, eliminazione e prenotazione dei locker. Il tutto deve essere accompagnato da continuous integration, continuous deployment e un’istanza del servizio http pubblicata tramite Heroku (servizio di hosting).
+
+### Sprint Planning
+
+Durante questo meeting sono state definite le user story da realizzare e l’obiettivo dello sprint. In particolare l’obiettivo principale definito è quello di avere un’applicazione finale completamente funzionante, con le funzionalità principali implementate e con qualche funzionalità extra. La suddivisione delle ore per ogni singola task è stata frequente oggetto di discussioni e i dubbi sono stati vari. In conclusione l’approccio è stato quello di lasciare stimare allo studente a cui era richiesto di sviluppare la task un tempo necessario per la stessa, sempre però tenendo in considerazione le note dei compagni di gruppo. Inoltre sono state prese decisioni implementative specifiche degli use case scenario, come ad esempio la decisione di un expiration time per il token di autenticazione di un’ora, oppure la scelta di fornire l’ID del locker tramite il body o i parametri della richiesta.
+
+> [Link Sprint Backlog](https://docs.google.com/spreadsheets/d/1WuoTyBb0Rik4nKrK5Pg9WRZq7Pc2YFs7LvfBloKNu54/edit?usp=sharing)
+> 
+
+### Test cases
+
+> [Link test cases tabella](https://www.notion.so/5d805b6832ab433f8918d8b0404c23a9)
+> 
+
+### Sprint review
+
+Durante questo meeting è stata presa la decisione di concentrarsi sulle funzionalità principali dell’applicazione. Nel primo meeting dello sprint si erano prese in considerazione anche funzionalità secondarie, nella speranza di riuscire ad avere non solo l’applicazione base ma anche qualche funzionalità aggiuntiva. Purtroppo durante questa revisione si è appurato come fosse necessario diminuire le task e user story prese in considerazione e adattare il lavoro a ciò che le nostre abilità riuscissero realmente a fare, al momento. L’utilità di questo meeting è stata proprio quella di prendere coscienza del lavoro svolto fino a quel punto e quindi di avere una visione migliore dell’obiettivo finale.
+
+### Product backlog refinement
+
+Nel riguardare il product backlog si è deciso di rivalutare la descrizione di alcune user story e di ampliare alcune di queste a funzionalità aggiuntive. Questo ci ha permesso di dare un significato più coerente con la loro definizione, e di non avere user story che comprendessero poche tasks.
+
+> [Link Product Backlog](https://docs.google.com/spreadsheets/d/1XnYjN8ky-jLP8L0GTr5hr5amuzxlMypDKjgAMYytmyg/edit?usp=sharing)
+> 
+
+### Sprint retrospective
+
+In quest’ultimo meeting abbiamo appurato come le difficoltà incontrate da ognuno abbiano fatto in modo che il contributo dato al progetto variasse molto a seconda dello studente. Questo è dovuto sicuramente alle diverse conoscenze di base e al fatto che ognuno ha incontrato difficoltà diverse. Uno degli aspetti che più ha funzionato è l’uso dei meccanismi di git e la gestione delle diverse modifiche fatte da ognuno. Le difficoltà maggiori si sono invece trovate nell’utilizzo dello sprint backlog e del conteggio delle ore date ad ogni task: non è stato sempre semplice riuscire a dividere e determinare il tempo dedicato ad ognuna di esse. Tuttavia, grazie allo sprint backlog siamo riusciti a dividere le task opportunamente tra i membri e questo ha permesso una divisione del lavoro migliore, anche se una buona parte dello sviluppo è stata fatta in sinergia con gli altri componenti del gruppo. Infine, un elemento molto importante delle giornate di lavoro sono stati i daily meeting, grazie ai quali si riusciva a chiarire il focus della giornata e ad aggiornare gli altri componenti dei progressi fatti. In uno sprint futuro le conoscenze acquisite permetteranno sicuramente di portare avanti il lavoro in maniera più bilanciata e con una velocità maggiore. La metodologia agile ci ha aiutato molto nel comprendere giorno dopo giorno la reale capacità del team e soprattutto nell’adattare gli obiettivi in base a tutto ciò.
+
+# Sezione finale
+
+### Diagramma infrastrutturale del deploy finale, CI/CD, stack tecnologico utilizzato
+
+![Diagramma infrastrutturale.png](Milestones%20#5%20#6%20c0e72a804428449b88f1577f465312be/Diagramma_infrastrutturale.png)
+
+Come si nota dal diagramma, le istanze di Heroku contengono i files statici della web app di Vue e il server RestFUL di express. Queste istanze sono duplicate: una coppia ospita l’ambiente di produzione, mentre l’altra coppia ospita l’ambiente di staging. Entrambi i repository `web` e `vue` hanno due branch `main` e `develop` che pubblicano gli aggiornamenti rispettivamente in produzione e staging. La pubblicazione automatica è garantita dalle GitHub Actions che vengono richiamate ad ogni push che avviene sul rispettivo branch.
+
+### Conclusioni
+
+Il gruppo è complessivamente soddisfatto del lavoro svolto. Ogni componente si è interfacciato con l’intera infrastruttura ed ha imparato molto non solo a livello di implementazione, ma anche a livello teorico. La metodologia agile ha reso tutto il lavoro più dinamico e soprattutto adattabile ai molteplici cambi di prospettiva e considerazioni che sono venute fuori nel corso dello sviluppo dell’applicazione. Il lavoro è completo e tutte le funzionalità principali del progetto sono implementate, il che rende possibile una prima release.
